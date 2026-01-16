@@ -77,7 +77,7 @@ export class ModificationComponent implements OnInit {
         // si ça c'est bien passé
         next: (response) => {
           // on affiche un message
-          this.resultat = "Compte crédité";
+          this.resultat = "Compte débité";
         },
         // en cas d'erreur
         error: (error) => {
