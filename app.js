@@ -12,7 +12,7 @@ const banque = new Banque();
 // fonction utilitaire pour gérer les sommes envoyées par le front
 function isFloat(value) {
     return !isNaN(value) &&
-        parseFloat(Number(value)) == value &&
+        parseFloat(value) === value &&
         !isNaN(parseFloat(value));
 }
 
