@@ -2,6 +2,7 @@
 const express = require('express');
 // création d'une app express
 const app = express();
+const cors = require('cors');
 
 // importation de la banque
 const Banque = require('./banque');
@@ -16,12 +17,7 @@ function isFloat(value) {
 }
 
 // Si on lance l'application Angular.js avec ng serve
-app.all('*', function (req, res, next) {
-    res.header("Access-Control-Allow-Origin", "*");
-    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
-    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-    next();
-});
+app.use(cors());
 
 // Si on veut que l'application Angular soit envoyée par notre application Node.js
 app.use(express.static(__dirname + '/front/dist/front'));
